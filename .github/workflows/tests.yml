@@ -1,0 +1,65 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+
+    strategy:
+      fail-fast: false
+      matrix:
+        php: [8.4, 8.5]
+
+    name: PHP ${{ matrix.php }}
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: dom, curl, libxml, mbstring, zip, ffi
+          tools: composer
+          coverage: none
+
+      - name: Build ext-posi
+        # Test-only: the suite gives the breaks memory with ext-posi and reads it back. The package does not use it.
+        run: |
+          git clone --depth 1 https://github.com/php-io-extensions/posi.git ../ext-posi
+          cd ../ext-posi
+          phpize
+          ./configure --enable-posi
+          make -j"$(nproc)"
+          echo "extension=$PWD/modules/posi.so" | sudo tee "$(php -r 'echo PHP_CONFIG_FILE_SCAN_DIR;')/99-posi.ini"
+          php --ri posi
+
+      - name: Build ext-unibreak
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libunibreak-dev pkg-config
+          git clone --depth 1 --branch 0.11.x https://github.com/php-io-extensions/unibreak.git ../ext-unibreak
+          cd ../ext-unibreak
+          phpize
+          ./configure --enable-unibreak
+          make -j"$(nproc)"
+          echo "extension=$PWD/modules/unibreak.so" | sudo tee "$(php -r 'echo PHP_CONFIG_FILE_SCAN_DIR;')/99-unibreak.ini"
+          php --ri unibreak
+
+      - name: Checkout venusian/topside
+        run: git clone --depth 1 --branch 0.11.x https://github.com/VenusianPHP/topside.git ../topside
+
+      - name: Resolve venusian/topside from the checkout
+        run: |
+          composer config repositories.topside '{"type": "path", "url": "../topside", "options": {"symlink": false}}'
+
+      - name: Install Composer dependencies
+        run: composer update --prefer-stable --no-interaction --no-progress
+
+      - name: Execute tests
+        run: php -d memory_limit=128M vendor/bin/pest

@@ -1,0 +1,68 @@
+{
+    "name": "jovian/venusian-unibreak",
+    "description": "libunibreak line breaker driver for Venusian Topside: Typography's line break points found by libunibreak through ext-unibreak, written into the typesetter's memory.",
+    "version": "0.11.0",
+    "type": "library",
+    "keywords": [
+        "framework",
+        "venusian",
+        "topside",
+        "typography",
+        "unibreak"
+    ],
+    "license": "MIT",
+    "homepage": "https://venusian.projectsaturnstudios.com/ecosystem/jovian/venusian-unibreak/0.11.x",
+    "support": {
+        "issues": "https://github.com/jovian-packages/venusian-unibreak/issues",
+        "source": "https://github.com/jovian-packages/venusian-unibreak"
+    },
+    "authors": [
+        {
+            "name": "Angel Gonzalez",
+            "email": "angel@projectsaturnstudios.com"
+        }
+    ],
+    "require": {
+        "php": "~8.4.27||^8.5.12",
+        "ext-unibreak": "^0.11.0",
+        "venusian/topside": "^0.11.5"
+    },
+    "require-dev": {
+        "ext-mbstring": "*",
+        "ext-posi": "*",
+        "ext-zlib": "*",
+        "pestphp/pest": "^4",
+        "venusian/framework": "^0.11.0"
+    },
+    "suggest": {
+        "ext-posi": "Only for the test suite: it gives the memory the breaks are written into, and reads it back. The package itself does not use it."
+    },
+    "autoload": {
+        "psr-4": {
+            "Jovian\\Typography\\Unibreak\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Jovian\\Typography\\Unibreak\\Tests\\": "tests/"
+        }
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-main": "0.11.x-dev"
+        },
+        "venusian": {
+            "providers": [
+                "Jovian\\Typography\\Unibreak\\Providers\\VenusianUnibreakServiceProvider"
+            ]
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}

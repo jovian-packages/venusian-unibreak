@@ -45,9 +45,9 @@ it('writes into the memory topside\'s php typesetter makes, and fit() ends lines
     $memory = $typesetter->breakMemory($length);
     $values = $breaker->breaks($text, 'und', $memory);
 
-    // Each byte is one unit wide. At 13 units "one two-" (8) fits and "one two-three " (14) does not; "three four"
-    // and its separator are 13, and end where the separator requires.
-    expect($typesetter->fit([new OneUnitRun($length)], $memory, $values, 13.0))->toBe([8, 21, $length]);
+    // Each byte is one unit wide. At 13 units "one two-three " fits, 13 without the space that hangs at its end;
+    // "four" and its separator end where the separator requires.
+    expect($typesetter->fit($text, [new OneUnitRun($length)], $memory, $values, 13.0))->toBe([14, 21, $length]);
 });
 
 it('refuses with a TypographyException where ext-unibreak is not loaded', function (): void {

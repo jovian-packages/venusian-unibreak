@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-07
+
+* **Caret stops and words**: `UnibreakLineBreaker` implements topside's `CaretBreaker`, over `set_graphemebreaks_utf8()` and `set_wordbreaks_utf8()`. An empty text is not handed to the first, which writes one byte before the memory for it. Unicode's grapheme and word test files at the libunibreak's Unicode version. 26 passed on Homebrew PHP 8.4 NTS and ZTS (8.0); not run on Linux. [breaker](architecture/breaker.md), [testing](runbooks/testing.md)
+
 ## 2026-12-05
 
 * **Unicode's test file**: the breaker against LineBreakTest at the Unicode version of the libunibreak in use (15.0.0 for 5.1 to 7.0, 17.0.0 for 8.0), with the lines that release's own suite skips; `ext-mbstring` and `ext-zlib` in `require-dev`. The refusal for memory with no address now says so: "Break memory for a text of <m> bytes has no address." 16 passed on Homebrew PHP 8.4 NTS and ZTS (8.0, every case) and on Ubuntu 24.04 (5.1, every case but its 59), the file check broken first. [testing](runbooks/testing.md), [breaker](architecture/breaker.md)
